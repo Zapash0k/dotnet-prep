@@ -1,4 +1,5 @@
-﻿
+﻿using System.Diagnostics; 
+
 var logs = new List<LogEntry>
 {
     new("Auth",    "Info",  120),
@@ -51,6 +52,29 @@ foreach (var c in recordCountByService)
     Console.WriteLine($"{c.Key}: {c.Value}");
 }
 
+Console.WriteLine($"\n");
+
+
+// 2.0 async and parallelism
+var sw = Stopwatch.StartNew();
+
+var authTask = FetchLogsAsync("Auth");
+var paymentTask = FetchLogsAsync("Payment");
+var searchTask = FetchLogsAsync("Search");
+
+var results = await Task.WhenAll(authTask, paymentTask, searchTask);
+
+sw.Stop();
+
+Console.WriteLine($"Entries: {results.Sum(l => l.Count)}");
+Console.WriteLine($"Time: {sw.ElapsedMilliseconds} мс");   // має бути близько 1000
+
+
+static async Task<List<LogEntry>> FetchLogsAsync(string service)
+{
+    await Task.Delay(1000);
+    return new List<LogEntry> { new(service, "Error", 100) };
+}
 
 record LogEntry(string Service, string Level, int DurationMs);
 
