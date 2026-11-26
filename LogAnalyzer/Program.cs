@@ -87,12 +87,14 @@ record LogEntry(string Service, string Level, int DurationMs);
 class RequestCounter : IDisposable
 {
     private int _count;
-
+    
+    private readonly object _lock = new();
+    
     public int Count => _count;
 
     public void Increment()
     {
-        _count++;
+        lock (_lock) { _count++; }
     }
 
     public void Dispose()
