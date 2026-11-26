@@ -1,0 +1,15 @@
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\bin\Debug\net9.0\LogAnalyzer.exe
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\bin\Debug\net9.0\LogAnalyzer.deps.json
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\bin\Debug\net9.0\LogAnalyzer.runtimeconfig.json
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\bin\Debug\net9.0\LogAnalyzer.dll
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\bin\Debug\net9.0\LogAnalyzer.pdb
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.AssemblyInfoInputs.cache
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.AssemblyInfo.cs
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.csproj.CoreCompileInputs.cache
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.sourcelink.json
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.dll
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\refint\LogAnalyzer.dll
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.pdb
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\LogAnalyzer.genruntimeconfig.cache
+C:\Users\Паша\Documents\GitHub\dotnet-prep\LogAnalyzer\obj\Debug\net9.0\ref\LogAnalyzer.dll
