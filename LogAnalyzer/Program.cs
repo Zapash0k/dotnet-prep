@@ -94,7 +94,7 @@ class RequestCounter : IDisposable
 
     public void Increment()
     {
-        lock (_lock) { _count++; }
+        Interlocked.Increment(ref _count);
     }
 
     public void Dispose()
