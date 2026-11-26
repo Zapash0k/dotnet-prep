@@ -67,8 +67,14 @@ var results = await Task.WhenAll(authTask, paymentTask, searchTask);
 sw.Stop();
 
 Console.WriteLine($"Entries: {results.Sum(l => l.Count)}");
-Console.WriteLine($"Time: {sw.ElapsedMilliseconds} мс");   // має бути близько 1000
+Console.WriteLine($"Time: {sw.ElapsedMilliseconds} мс");
 
+
+// 3.0 IDisposable and Threads
+using (var counter = new RequestCounter())
+{
+    Parallel.For(0, 10000, _ => counter.Increment());
+}
 
 static async Task<List<LogEntry>> FetchLogsAsync(string service)
 {
@@ -78,3 +84,19 @@ static async Task<List<LogEntry>> FetchLogsAsync(string service)
 
 record LogEntry(string Service, string Level, int DurationMs);
 
+class RequestCounter : IDisposable
+{
+    private int _count;
+
+    public int Count => _count;
+
+    public void Increment()
+    {
+        _count++;
+    }
+
+    public void Dispose()
+    {
+        Console.WriteLine($"Final count: {_count}");
+    }
+}
