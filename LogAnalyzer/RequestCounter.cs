@@ -4,8 +4,6 @@ public class RequestCounter : IDisposable
 {
     private int _count;
     
-    private readonly object _lock = new();
-    
     public int Count => _count;
 
     public void Increment()

@@ -60,9 +60,9 @@ Console.WriteLine($"\n");
 // 2.0 async and parallelism
 var sw = Stopwatch.StartNew();
 
-var authTask = FetchLogsAsync("Auth");
-var paymentTask = FetchLogsAsync("Payment");
-var searchTask = FetchLogsAsync("Search");
+var authTask = LogFetcher.FetchAsync("Auth");
+var paymentTask = LogFetcher.FetchAsync("Payment");
+var searchTask = LogFetcher.FetchAsync("Search");
 
 var results = await Task.WhenAll(authTask, paymentTask, searchTask);
 
@@ -74,15 +74,9 @@ Console.WriteLine($"Time: {sw.ElapsedMilliseconds} мс");
 
 // 3.0 IDisposable and Threads
 using (var counter = new RequestCounter())
-{
+{   
+    // ReSharper disable once AccessToDisposedClosure
     Parallel.For(0, 10000, _ => counter.Increment());
 }
 
-static async Task<List<LogEntry>> FetchLogsAsync(string service)
-{
-    await Task.Delay(1000);
-    return new List<LogEntry> { new(service, "Error", 100) };
-}
-
-record LogEntry(string Service, string Level, int DurationMs);
 
