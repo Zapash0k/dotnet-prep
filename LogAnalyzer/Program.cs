@@ -1,4 +1,5 @@
-﻿using System.Diagnostics; 
+﻿using LogAnalyzer;
+using System.Diagnostics; 
 
 var logs = new List<LogEntry>
 {
@@ -9,6 +10,7 @@ var logs = new List<LogEntry>
     new("Payment", "Error", 700),
     new("Search",  "Info",   80),
 };
+
 
 Console.WriteLine(logs.Count);
 // 1.1 Count of errors for each service
@@ -84,21 +86,3 @@ static async Task<List<LogEntry>> FetchLogsAsync(string service)
 
 record LogEntry(string Service, string Level, int DurationMs);
 
-class RequestCounter : IDisposable
-{
-    private int _count;
-    
-    private readonly object _lock = new();
-    
-    public int Count => _count;
-
-    public void Increment()
-    {
-        Interlocked.Increment(ref _count);
-    }
-
-    public void Dispose()
-    {
-        Console.WriteLine($"Final count: {_count}");
-    }
-}
